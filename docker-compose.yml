@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/store_intelligence.db
+      - POS_TRANSACTIONS_PATH=./data/pos_transactions.csv
+      - STORE_LAYOUT_PATH=./data/store_layout.json
+    volumes:
+      - ./data:/app/data
+      - ./events:/app/events
+    restart: unless-stopped
